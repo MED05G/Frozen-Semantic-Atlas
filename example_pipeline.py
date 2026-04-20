@@ -1,5 +1,5 @@
 from frozen_semantic_atlas.log_parser import DrainLogParser
-from frozen_semantic_atlas.pipeline import HIDSPipeline
+from frozen_semantic_atlas.pipeline import FrozenSemanticAtlasPipeline
 from frozen_semantic_atlas.rasterizer import RasterizerConfig
 from frozen_semantic_atlas.semantic_atlas import AtlasConfig
 
@@ -16,7 +16,7 @@ def main() -> None:
     atlas_config = AtlasConfig(grid_size=64, unk_ring_thickness=2, embed_dim=64)
     raster_config = RasterizerConfig(grid_size=64, sigma=1.5)
 
-    pipeline = HIDSPipeline(parser, atlas_config, raster_config)
+    pipeline = FrozenSemanticAtlasPipeline(parser, atlas_config, raster_config)
     train_windows, test_windows, split_time = pipeline.fit(
         raw_lines, delta_t=5.0, stride=2.5, train_ratio=0.8
     )

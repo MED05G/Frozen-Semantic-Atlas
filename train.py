@@ -36,7 +36,9 @@ from frozen_semantic_atlas.model import GatedTinyCNN
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Canonical HIDS trainer with strict val-first protocol.")
+    parser = argparse.ArgumentParser(
+        description="Frozen Semantic Atlas trainer with strict val-first protocol."
+    )
     parser.add_argument("--train-path", default="hdfs_train.pt")
     parser.add_argument("--test-path", default="hdfs_test.pt")
     parser.add_argument("--epochs", type=int, default=20)

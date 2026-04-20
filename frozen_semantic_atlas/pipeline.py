@@ -8,7 +8,7 @@ from .rasterizer import Rasterizer, RasterizerConfig
 from .semantic_atlas import AtlasConfig, SemanticAtlas
 
 
-class HIDSPipeline:
+class FrozenSemanticAtlasPipeline:
     """End-to-end pipeline wiring parser, atlas, and rasterizer."""
 
     def __init__(
@@ -47,3 +47,7 @@ class HIDSPipeline:
         if not tensors:
             return np.zeros((0, 3, self.rasterizer.config.grid_size, self.rasterizer.config.grid_size))
         return np.stack(tensors, axis=0)
+
+
+# Backward-compatible alias for older internal code paths.
+HIDSPipeline = FrozenSemanticAtlasPipeline

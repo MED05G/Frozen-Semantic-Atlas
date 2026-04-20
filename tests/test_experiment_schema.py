@@ -15,7 +15,7 @@ def test_experiment_report_has_canonical_shape() -> None:
         artifacts={"metrics_path": "results/train_metrics.json"},
     )
     validate_experiment_report(report)
-    assert report["schema_version"] == "hids-exp-v1"
+    assert report["schema_version"] == "frozen-semantic-atlas-exp-v1"
     assert report["validation"]["best_threshold"] == 0.3
 
 

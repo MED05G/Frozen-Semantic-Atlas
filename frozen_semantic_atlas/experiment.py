@@ -20,7 +20,7 @@ from .metrics import measure_latency_ms, model_size_mb
 from .model import GatedTinyCNN
 
 
-SCHEMA_VERSION = "hids-exp-v1"
+SCHEMA_VERSION = "frozen-semantic-atlas-exp-v1"
 DEFAULT_THRESHOLD_RANGE = np.linspace(0.0, 1.0, 201)
 RESULTS_DIR = Path("results")
 ABLATIONS_DIR = RESULTS_DIR / "ablations"
@@ -183,14 +183,15 @@ def pick_device(choice: str) -> torch.device:
 
 
 def pick_artifact_device(default: str = "cpu") -> torch.device:
-    choice = os.getenv("HIDS_ARTIFACT_DEVICE", default).strip().lower()
+    choice = os.getenv("FSA_ARTIFACT_DEVICE") or os.getenv("HIDS_ARTIFACT_DEVICE", default)
+    choice = choice.strip().lower()
     if choice not in {"auto", "cpu", "cuda", "mps"}:
         choice = default
     return pick_device(choice)
 
 
 def get_artifact_batch_size(default: int = 128) -> int:
-    raw = os.getenv("HIDS_ARTIFACT_BATCH_SIZE")
+    raw = os.getenv("FSA_ARTIFACT_BATCH_SIZE") or os.getenv("HIDS_ARTIFACT_BATCH_SIZE")
     if raw is None:
         return default
     try:

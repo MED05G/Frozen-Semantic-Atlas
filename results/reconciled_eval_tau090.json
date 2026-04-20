@@ -1,5 +1,5 @@
 {
-  "schema_version": "hids-reconciled-v1",
+  "schema_version": "frozen-semantic-atlas-reconciled-v1",
   "generated_at": "2026-03-13T03:49:39.304743",
   "purpose": "Canonical evaluation for thesis. All thesis numbers should match this file.",
   "model": {

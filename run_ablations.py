@@ -212,7 +212,7 @@ def main() -> None:
     table_rows.sort(key=lambda row: row["auroc_mean"], reverse=True)
 
     summary = {
-        "schema_version": "hids-ablation-v1",
+        "schema_version": "frozen-semantic-atlas-ablation-v1",
         "generated_at": datetime.now().isoformat(),
         "dataset_tag": args.dataset_tag,
         "manifest_path": str(manifest_path),

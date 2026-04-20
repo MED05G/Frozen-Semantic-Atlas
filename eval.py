@@ -37,7 +37,9 @@ from frozen_semantic_atlas.xai import GradCAM, hot_pixels, map_pixels_to_templat
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Canonical HIDS evaluation with validation-frozen thresholding.")
+    parser = argparse.ArgumentParser(
+        description="Frozen Semantic Atlas evaluation with validation-frozen thresholding."
+    )
     parser.add_argument("--model-path", default="best_model.pth")
     parser.add_argument("--test-path", default="hdfs_test.pt")
     parser.add_argument("--train-path", default="hdfs_train.pt")
