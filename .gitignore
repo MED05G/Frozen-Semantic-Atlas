@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Large local artifacts
+datasets/
+*.pt
+*.pth
+*.pkl
+checkpoints/
+output/
+tmp/
+
+# Local notebooks
+.ipynb_checkpoints/

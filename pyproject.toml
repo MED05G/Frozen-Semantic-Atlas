@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frozen-semantic-atlas"
+version = "0.1.0"
+description = "Frozen Semantic Atlas for explainable log anomaly detection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy==1.26.4",
+  "scipy==1.12.0",
+  "scikit-learn==1.4.2",
+  "gensim==4.3.2",
+  "umap-learn==0.5.5",
+  "torch==2.9.1",
+  "matplotlib==3.8.4",
+  "scikit-image==0.22.0",
+  "pandas==2.2.1",
+  "tqdm==4.66.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["frozen_semantic_atlas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
